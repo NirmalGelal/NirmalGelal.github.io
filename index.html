@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nirmal Gelal · Structured memory for LLM-based systems</title>
+<meta name="description" content="Nirmal Gelal is a PhD student in Computer Science at Kansas State University who studies how LLM-based systems remember: memory that is structured, efficient, and auditable, built on knowledge graphs.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#research">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-name" href="#top">Nirmal Gelal</a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#news">News</a>
+      <a href="#foundations">Foundations</a>
+      <a href="#publications">Publications</a>
+      <a href="#background">Background</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <img class="portrait" src="assets/portrait.jpg" width="800" height="800" alt="Portrait of Nirmal Gelal">
+    <div class="hero-text">
+      <h1>Nirmal Gelal</h1>
+      <p class="role">PhD student in Computer Science, <a href="https://www.k-state.edu/">Kansas State University</a></p>
+      <p class="thesis">I study how LLM-based systems <em>remember</em>: memory that is structured, efficient, and auditable, built on knowledge graphs.</p>
+      <ul class="links">
+        <li><a href="mailto:nirmalgelal101@gmail.com">nirmalgelal101@gmail.com</a></li>
+        <li><a href="https://scholar.google.com/citations?user=IE_SykYAAAAJ&hl=en">Google Scholar</a></li>
+        <li><a href="https://github.com/NirmalGelal">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0004-9385-6592">ORCID</a></li>
+        <li><a href="https://www.linkedin.com/in/nirmal-gelal-4238781a1/">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="section">
+  <div class="wrap">
+    <h2>Research</h2>
+    <div class="research">
+      <div class="prose">
+        <p>My research concerns how large language model (LLM) systems remember. An LLM holds information in a context window of fixed capacity, and the common remedy is to retrieve text chunks from a vector store. That is adequate for short sessions, but it fails when an agent operates over extended periods, when the underlying facts change, or when a user needs an explanation for the model's output.</p>
+        <p>I work toward memory for LLM-based systems that is structured, efficient, and auditable, with knowledge graphs as the underlying representation. The long-term goal is a system whose memory is a first-class, inspectable artifact: a domain expert can examine the graph, see what the system currently represents as true, correct it, and have that correction persist.</p>
+      </div>
+
+      <div class="questions-block">
+        <h3>Questions I am pursuing</h3>
+        <ol class="questions">
+          <li data-phase="write" tabindex="0">
+            <strong>Writing to memory.</strong> When an agent acquires new information, how should it be stored? Extracted statements become compact triples, entities are merged at write time, contradictions are caught before they enter memory, and every fact carries provenance.
+          </li>
+          <li data-phase="read" tabindex="0">
+            <strong>Reading from memory.</strong> Given a task, which part of the graph belongs in the context window? Vector similarity disregards relation types; I am interested in retrieval that combines subgraph selection with learned relevance scores, judged on answer quality and on the tokens it places in context.
+          </li>
+          <li data-phase="revise" tabindex="0">
+            <strong>Forgetting and revision.</strong> Facts become outdated. A graph memory can encode validity intervals and retract triples when a newer source contradicts an earlier one.
+          </li>
+        </ol>
+      </div>
+
+      <figure class="mg" id="memory-graph" aria-label="Illustration of a graph memory being written to, read from, and revised. The example facts are invented.">
+        <svg viewBox="0 0 400 330" role="img" aria-hidden="true" focusable="false">
+          <g class="edges">
+            <line class="e e-old" x1="110" y1="170" x2="60" y2="60"/>
+            <line class="e e-new2" x1="110" y1="170" x2="200" y2="40"/>
+            <line class="e e-write in-read" x1="110" y1="170" x2="285" y2="170" pathLength="100"/>
+            <line class="e e-uses in-read" x1="285" y1="170" x2="335" y2="285"/>
+            <line class="e e-due" x1="285" y1="170" x2="345" y2="62"/>
+            <line class="e e-studies" x1="110" y1="170" x2="80" y2="290"/>
+          </g>
+          <g class="elabels">
+            <text class="el el-old" x="84" y="112">works at</text>
+            <text class="el old-note" x="84" y="126">retracted</text>
+            <text class="el el-new2" x="158" y="102">works at</text>
+            <text class="el el-write in-read" x="195" y="162">member of</text>
+            <text class="el src-note" x="195" y="208">source: message 14</text>
+            <text class="el in-read" x="311" y="232">uses</text>
+            <text class="el" x="316" y="118">due</text>
+            <text class="el" x="94" y="234">studies</text>
+          </g>
+          <g class="nodes">
+            <g class="n n-acme"><rect x="20" y="44" width="80" height="32" rx="4"/><text x="60" y="65">Acme Lab</text></g>
+            <g class="n n-borealis"><rect x="148" y="24" width="104" height="32" rx="4"/><text x="200" y="45">Borealis Lab</text></g>
+            <g class="n n-maya in-read"><rect x="62" y="154" width="96" height="32" rx="4"/><text x="110" y="175">Maya Chen</text></g>
+            <g class="n n-orion in-read"><rect x="232" y="154" width="106" height="32" rx="4"/><text x="285" y="175">Project Orion</text></g>
+            <g class="n n-d1 in-read"><rect x="289" y="269" width="92" height="32" rx="4"/><text x="335" y="290">Dataset D1</text></g>
+            <g class="n n-june"><rect x="312" y="46" width="66" height="32" rx="4"/><text x="345" y="67">3 June</text></g>
+            <g class="n n-topic"><rect x="22" y="274" width="116" height="32" rx="4"/><text x="80" y="295">Graph memory</text></g>
+          </g>
+        </svg>
+        <div class="mg-status">
+          <p data-for="write"><b>Write.</b> New statement “M. Chen joined Project Orion”. The entity is merged with Maya Chen, and the fact keeps its source.</p>
+          <p data-for="read"><b>Read.</b> Task: “Who can review Dataset D1?” Only the connected subgraph goes into context.</p>
+          <p data-for="revise"><b>Revise.</b> A newer source says Maya works at Borealis Lab. The old fact is retracted, not overwritten.</p>
+        </div>
+        <div class="mg-foot">
+          <span>Illustration with invented facts.</span>
+          <button type="button" class="mg-toggle" aria-pressed="false" aria-label="Pause the memory graph animation" hidden>Pause</button>
+        </div>
+      </figure>
+
+      <div class="current">
+        <h3>Current work</h3>
+        <p>I am currently working on memory management for LLMs, with a focus on fact–belief separation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news" class="section">
+  <div class="wrap">
+    <h2>News</h2>
+    <ul class="news" tabindex="0" role="region" aria-label="News, newest first. Scroll for older items.">
+      <li><time datetime="2026-11">Nov 2026</time><p>“Fragmented Consensus: Industry Challenges in Defining Sustainable Wheat” accepted at <i>npj Sustainable Agriculture</i>. <a class="tag" href="#pub-J2">[J2]</a></p></li>
+      <li><time datetime="2026-11-11">Nov 2026</time><p>Presented the poster “From Farm Profile to Personalized Sustainability Guidance: An Ontology-Grounded GraphRAG System for Wheat Farming” at the Heartland AI Symposium 2026.</p></li>
+      <li><time datetime="2026-09-10">Sep 2026</time><p>Presented the poster “From Farm to Field: A Semantically Rich Graph-Based Framework for Sustainable Wheat Production” at Posters, Pinot, and Partnerships, Kansas State University.</p></li>
+      <li><span class="news-date">Fall 2026</span><p>Graduate Teaching Assistant for CIS 775: Analysis of Algorithms at Kansas State University.</p></li>
+      <li><time datetime="2026-06">Jun 2026</time><p>T-TExTS published in <i>Data Mining and Knowledge Discovery</i>. <a class="tag" href="#pub-J1">[J1]</a></p></li>
+      <li><time datetime="2026-01">Jan 2026</time><p>Started the Ph.D. in Computer Science at Kansas State University.</p></li>
+      <li><time datetime="2025-12">Dec 2025</time><p>Received a Graduate Travel Award from Kansas State University.</p></li>
+      <li><time datetime="2025-12-10">Dec 2025</time><p>Presented LIT-GRAPH at K-CAP 2025 and at the co-located US2TS 2025 in Dayton, OH. <a class="tag" href="#pub-C1">[C1]</a></p></li>
+      <li><time datetime="2025-12">Dec 2025</time><p>Completed the M.S. in Computer Science at Kansas State University with a 4.00 GPA.</p></li>
+      <li><time datetime="2025-10">Oct 2025</time><p>The T-TExTS poster won 2nd Place, Popular Choice, at the AI Symposium, Kansas State University.</p></li>
+      <li><time datetime="2025-03">Mar 2025</time><p>“Building Knowledge Graphs Towards a Global Food Systems Datahub” accepted at the TIKA Workshop, AAAI-25, Philadelphia, PA. <a class="tag" href="#pub-C2">[C2]</a></p></li>
+      <li><time datetime="2025-02">Feb 2025</time><p>Received a Graduate Travel Award from Kansas State University.</p></li>
+      <li><time datetime="2024-10">Oct 2024</time><p>Presented the poster “Building Knowledge Graphs towards a Global Food Systems DataHub” at the AI and the Future Symposium, Kansas State University.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="foundations" class="section">
+  <div class="wrap">
+    <h2>Foundations</h2>
+    <p class="lede">My published work is in knowledge graph construction and graph representation learning, across two application domains: agricultural data integration and educational recommendation. In each project I designed domain ontologies from scratch, integrated data from sources with heterogeneous schemas, and evaluated the resulting graphs with automated metrics and domain-expert judgment.</p>
+
+    <article class="project" data-pubs="C2 P1">
+      <a class="fig" href="https://arxiv.org/abs/2502.19507" aria-label="Open the paper this figure comes from, P1 on arXiv">
+        <img src="assets/fig-wheat.png" width="1370" height="910" loading="lazy" alt="Three-tier architecture of the datahub: two domain ontologies and external dataset ontologies at the top, a bridging layer with a unified plot observation in the middle, and four data sources at the bottom.">
+      </a>
+      <div class="project-text">
+        <h3>Sustainable Wheat Production Datahub</h3>
+        <p>A federated, graph-based framework that integrates heterogeneous agricultural data (field trials, weather station records, and drought monitoring) into a single queryable RDF store. It includes two federated domain ontologies, for nutrient management and disease management, built with the KNARM methodology and validated against expert-authored SPARQL competency questions. Lead author.</p>
+        <dl class="facts">
+          <div><dt>17.1M</dt><dd>triples</dd></div>
+          <div><dt>12</dt><dd>named graphs</dd></div>
+          <div><dt>40</dt><dd>competency questions</dd></div>
+        </dl>
+        <p class="refs">Papers <a class="tag" href="#pub-C2">[C2]</a> <a class="tag" href="#pub-P1">[P1]</a> <span class="credit">Figure from [P1], CC BY 4.0</span></p>
+      </div>
+    </article>
+
+    <article class="project" data-pubs="J1">
+      <a class="fig" href="https://arxiv.org/abs/2506.12075" aria-label="Open the arXiv preprint of J1, which this figure comes from">
+        <img src="assets/fig-ttexts.png" width="1400" height="983" loading="lazy" alt="High-level schema of the T-TExTS ontology: a text linked to its author, genre, themes, subthemes, text type and text complexity, with Romeo and Juliet as an example instance.">
+      </a>
+      <div class="project-text">
+        <h3>T-TExTS</h3>
+        <p>A knowledge graph-based recommendation system that helps high school English teachers curate diverse, thematically aligned text sets. It rests on a pedagogy-grounded ontology with separate TBox and ABox components. I benchmarked four shallow embedding strategies (DeepWalk, biased random walk, a hybrid concatenation, and Node2Vec) across three dataset scales and two relation-weighting schemes. Lead author; also my M.S. thesis.</p>
+        <dl class="facts">
+          <div><dt>0.9642–0.9750</dt><dd>AUC, Node2Vec, highest at every scale</dd></div>
+          <div><dt>0.9122–0.9350</dt><dd>AUC, hybrid model, which stays interpretable</dd></div>
+        </dl>
+        <p class="refs">Paper <a class="tag" href="#pub-J1">[J1]</a> <span class="credit">Figure from the arXiv preprint of [J1], CC BY 4.0</span></p>
+      </div>
+    </article>
+
+    <article class="project" data-pubs="C1">
+      <a class="fig" href="https://arxiv.org/abs/2602.07307" aria-label="Open the paper this figure comes from, C1 on arXiv">
+        <img src="assets/fig-litgraph.png" width="1400" height="1094" loading="lazy" alt="Workflow of the recommender: raw data becomes a knowledge graph, which feeds DeepWalk, biased random walk, a hybrid of the two, and an R-GCN, each producing text recommendations.">
+      </a>
+      <div class="project-text">
+        <h3>LIT-GRAPH</h3>
+        <p>An extension of T-TExTS that tests whether a deep relational model outperforms shallow ones on the same literature knowledge graph (364 classes, 3,303 triples, 568 entities), adding a Relational Graph Convolutional Network (R-GCN). The two evaluation tasks diverged: DeepWalk led structural link prediction, while R-GCN led semantic ranking. Lead author.</p>
+        <dl class="facts">
+          <div><dt>0.9737 vs. 0.7405</dt><dd>link prediction AUC, DeepWalk vs. R-GCN</dd></div>
+          <div><dt>0.7368 · 0.4985</dt><dd>R-GCN Hits@10 and nDCG@10</dd></div>
+        </dl>
+        <p class="refs">Paper <a class="tag" href="#pub-C1">[C1]</a> <span class="credit">Figure from [C1], CC BY 4.0</span></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="publications" class="section">
+  <div class="wrap">
+    <h2>Publications</h2>
+
+    <h3 class="group">Journal articles</h3>
+    <ol class="pubs">
+      <li id="pub-J1">
+        <span class="tag">[J1]</span>
+        <div>
+          <p class="pub-title"><a href="https://doi.org/10.1007/s10618-026-01228-5">T-TExTS (Teaching Text Expansion for Teacher Scaffolding): Enhancing Text Selection in High School Literature through Knowledge Graph-Based Recommendation</a></p>
+          <p class="authors"><b>Gelal, Nirmal</b>, Chloe Snow, Ambyr Rios, Kathleen M. Jagodnik, and Hande Küçük McGinty.</p>
+          <p class="venue"><i>Data Mining and Knowledge Discovery</i> 40, no. 5 (2026): article 70.</p>
+          <p class="pub-links"><a href="https://doi.org/10.1007/s10618-026-01228-5">doi:10.1007/s10618-026-01228-5</a></p>
+        </div>
+      </li>
+      <li id="pub-J2">
+        <span class="tag">[J2]</span>
+        <div>
+          <p class="pub-title"><a href="https://doi.org/10.21203/rs.3.rs-9930256/v1">Fragmented Consensus: Industry Challenges in Defining Sustainable Wheat</a></p>
+          <p class="authors">Nicolas Giordano, Katherine S. Nelson, Victor O. Sadras, Terry Griffin, Kelsey Andersen Onofre, Stephen Welch, Aastha Gautam, Mary J. Guttieri, <b>Nirmal Gelal</b>, Aryan S. Dalal, Jean R. Francois, Deborah Kohl, Xiaomao Lin, Claudio Dias da Silva, Carlos Bonini Pires, Sanaz Saki Norouzi, Pascal Hitzler, Hande K. McGinty, and Romulo Pisa Lollato.</p>
+          <p class="venue"><i>npj Sustainable Agriculture</i>. Accepted, in press.</p>
+          <p class="pub-links">Preprint: <a href="https://doi.org/10.21203/rs.3.rs-9930256/v1">doi:10.21203/rs.3.rs-9930256/v1</a></p>
+        </div>
+      </li>
+    </ol>
+
+    <h3 class="group">Conference and workshop papers</h3>
+    <ol class="pubs">
+      <li id="pub-C1">
+        <span class="tag">[C1]</span>
+        <div>
+          <p class="pub-title"><a href="https://arxiv.org/abs/2602.07307">LIT-GRAPH: Evaluating Deep vs. Shallow Graph Embeddings for High-Quality Text Recommendation in Domain-Specific Knowledge Graphs</a></p>
+          <p class="authors"><b>Gelal, Nirmal</b>, Chloe Snow, Kathleen M. Jagodnik, Ambyr Rios, and Hande Küçük McGinty.</p>
+          <p class="venue">In <i>The Thirteenth International Conference on Knowledge Capture (K-CAP '25)</i>, Dayton, OH, December 10–12, 2025. <i>CEUR Workshop Proceedings</i>, vol. 4303, 2025.</p>
+          <p class="pub-links"><a href="https://doi.org/10.83095/ceurws_04303_004">doi:10.83095/ceurws_04303_004</a> <a href="https://arxiv.org/abs/2602.07307">arXiv:2602.07307</a></p>
+        </div>
+      </li>
+      <li id="pub-C2">
+        <span class="tag">[C2]</span>
+        <div>
+          <p class="pub-title"><a href="https://arxiv.org/abs/2502.19507v1">Building Knowledge Graphs Towards a Global Food Systems Datahub</a></p>
+          <p class="authors"><b>Gelal, Nirmal</b>, Aastha Gautam, Sanaz Saki Norouzi, Nico Giordano, Claudio Dias da Silva Jr., Jean Ribert François, Kelsey Andersen Onofre, Katherine Nelson, Stacy Hutchinson, Xiaomao Lin, Stephen M. Welch, Romulo Lollato, Pascal Hitzler, and Hande Küçük McGinty.</p>
+          <p class="venue">Accepted at the <i>TIKA Workshop (Translational Institute for Knowledge Axiomatization)</i>, AAAI-25, Philadelphia, PA, March 3–4, 2025. Non-archival: the workshop publishes no formal proceedings.</p>
+          <p class="pub-links"><a href="https://arxiv.org/abs/2502.19507v1">arXiv:2502.19507v1</a></p>
+        </div>
+      </li>
+    </ol>
+
+    <h3 class="group">Preprints</h3>
+    <ol class="pubs">
+      <li id="pub-P1">
+        <span class="tag">[P1]</span>
+        <div>
+          <p class="pub-title"><a href="https://arxiv.org/abs/2502.19507">From Field Data to Global Food Systems Intelligence: A Semantic Graph Framework for Sustainable Wheat Production</a></p>
+          <p class="authors"><b>Gelal, Nirmal</b>, Aastha Gautam, Soheil Abadifard, Nico Giordano, Moumita Sen Sarma, Sanaz Saki Norouzi, Claudio Dias da Silva Jr., Jean Ribert François, Kathleen M. Jagodnik, Katherine Nelson, Terry Griffin, Xiaomao Lin, Stacy Hutchinson, Stephen M. Welch, Kelsey Andersen Onofre, Romulo Lollato, Pascal Hitzler, and Hande Küçük McGinty.</p>
+          <p class="venue">Preprint, 2026. Extended version of <a class="tag" href="#pub-C2">[C2]</a>.</p>
+          <p class="pub-links"><a href="https://arxiv.org/abs/2502.19507">arXiv:2502.19507v2</a></p>
+        </div>
+      </li>
+    </ol>
+
+    <h3 class="group">Selected posters</h3>
+    <ul class="posters">
+      <li><b>From Farm Profile to Personalized Sustainability Guidance: An Ontology-Grounded GraphRAG System for Wheat Farming.</b> Heartland AI Symposium 2026, November 11, 2026.</li>
+      <li><b>LIT-GRAPH: Evaluating Deep vs. Shallow Graph Embeddings for High-Quality Text Recommendation in Domain-Specific Knowledge Graphs.</b> 13th International Conference on Knowledge Capture (K-CAP 2025), Dayton, OH, December 10–12, 2025; also at the co-located 5th U.S. Semantic Technologies Symposium (US2TS 2025), December 8–9, 2025.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="background" class="section">
+  <div class="wrap">
+    <h2>Background</h2>
+    <dl class="bg">
+      <dt>Education</dt>
+      <dd>
+        <ul class="edu">
+          <li><b>Ph.D. in Computer Science</b>, <a href="https://www.k-state.edu/">Kansas State University</a> <span class="when">Jan 2026 – present</span></li>
+          <li><b>M.S. in Computer Science</b>, <a href="https://www.k-state.edu/">Kansas State University</a> <span class="when">Jan 2024 – Dec 2025</span>
+            <span class="detail">GPA 4.00/4.00. Thesis: <i>T-TExTS (Teaching Text Expansion for Teacher Scaffolding): Enhancing Text Selection in High School Literature through Knowledge Graph-Based Recommendation.</i></span></li>
+          <li><b>B.Sc. in Computer Science and Information Technology</b>, <a href="https://tu.edu.np/">Tribhuvan University</a>, <a href="https://pmc.tu.edu.np/">Patan Multiple Campus</a>, Nepal <span class="when">Aug 2017 – Dec 2021</span>
+            <span class="detail">81.38% (Distinction).</span></li>
+        </ul>
+      </dd>
+      <dt>Before graduate school</dt>
+      <dd>
+        <ul class="edu">
+          <li><b>Full Stack Web Application Developer</b>, <a href="https://www.sdata.us/">Smart Data Solutions Inc.</a>, Lalitpur, Nepal <span class="when">Aug 2023 – Dec 2023</span>
+            <span class="detail">Developed and tested production web applications, improving UI responsiveness and overall user experience. Extended existing applications with new features using Core Java, Apache Velocity, HTML, CSS, JavaScript, MySQL, and Git.</span></li>
+          <li><b>Software Engineering Intern</b>, <a href="https://nchl.com.np/">Nepal Clearing House Ltd.</a>, Kathmandu, Nepal <span class="when">May 2023 – Jul 2023</span>
+            <span class="detail">Developed and troubleshot secure RESTful APIs using Java Spring Boot, Spring Data, and Spring Security (Basic Auth and JWT). Contributed to internal tool development under Agile methodologies (Scrum and DSDM).</span></li>
+          <li><b>AI/ML Intern</b>, <a href="https://www.gritfeat.com/">GritFeat Solutions</a>, Kirtipur, Nepal <span class="when">Feb 2022 – May 2022</span>
+            <span class="detail">Implemented text preprocessing pipelines in Python for natural language processing tasks. Conducted topic modeling with LDA and applied sequence-to-sequence models (encoder–decoder architectures, RNNs, LSTMs) to NLP tasks.</span></li>
+        </ul>
+      </dd>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>Last updated November 2026</p>
+    <ul class="links">
+      <li><a href="mailto:nirmalgelal101@gmail.com">Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user=IE_SykYAAAAJ&hl=en">Google Scholar</a></li>
+      <li><a href="https://github.com/NirmalGelal">GitHub</a></li>
+      <li><a href="https://orcid.org/0009-0004-9385-6592">ORCID</a></li>
+      <li><a href="https://www.linkedin.com/in/nirmal-gelal-4238781a1/">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
